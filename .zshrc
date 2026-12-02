@@ -21,6 +21,8 @@ zinit wait lucid light-mode for \
 zinit ice pick"async.sh" src"pure.zsh"
 zinit light sindresorhus/pure
 
+export PATH="$HOME/.local/bin:$PATH"
+
 # User preferences
 
 export HISTFILE="$HOME/.zsh_history"
@@ -39,6 +41,7 @@ zstyle ':completion:*' menu select
 bindkey '^[[Z' reverse-menu-complete
 
 alias ls="ls --color"
+alias claude-work='CLAUDE_CONFIG_DIR=$HOME/.claude-work claude'
 
 if (( ${+commands[vim]} )); then
   export SUDO_EDITOR=vim
@@ -50,4 +53,5 @@ export ENV_SECRETS=(
   "OPENAI_API_KEY:openai_api_key"
   "OPENROUTER_API_KEY:openrouter_api_key"
   "TAVILY_API_KEY:tavily_api_key"
+  "BUZZ_PRIVATE_KEY:buzz_private_key"
 )
